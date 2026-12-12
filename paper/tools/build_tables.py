@@ -216,7 +216,7 @@ for key, label, order, flip in [
     LEDGER.append((r['latency_ms'] + ' ms', 'Table decision trial: ' + label,
                    trial_src + '; model=' + key + '; order=' + order + '; latency_ms'))
     trial_rows.append(' & '.join(cells))
-trial_rows += [r'Jev (API) & 0.992 & 0.907 & 4.0\% & 487',
+trial_rows += [r'Jev (API) & 0.991 & 0.907 & 3.8\% & 487',
                r'Dictionary & 0.982 & --- & --- & ---']
 LEDGER.append(('487 ms', 'Table decision trial: Jev',
                'analisis/resultados_extension_q2.html; Decision models table, Jev row'))
@@ -224,7 +224,7 @@ table('decision_trial.tex',
       'Decision-model trial on development domains. AUC values use the option orders specified below. Flip is the percentage of WL answers that change when the options are reversed. Jev is a later API reference.',
       'tab:decision-trial', '@{}lrrrr@{}',
       'Model & WL AUC & DGA AUC & Flip & ms/call', trial_rows,
-      note=r'The local chosen order places random-looking/benign first for d1-3B and Laya. The displayed Julia-1 row places real words/DGA first. Jev timing is an internet round trip. Dictionary timing is excluded here; see Section~\ref{sec:latency}.')
+      note=r'The local chosen order places random-looking/benign first for d1-3B and Laya, and Jev uses the same order as d1-3B. The displayed Julia-1 row places real words/DGA first. Jev timing is an internet round trip. Dictionary timing is excluded here; see Section~\ref{sec:latency}.')
 
 # Family composition comes from the released taxonomy CSVs.
 taxonomy = read('data/family_taxonomy.csv')

@@ -18,6 +18,8 @@ Malware uses domain generation algorithms (DGAs) to create many domain names for
 for real DNS traffic must catch domains from DGA families it never saw in training, raise few false alarms,
 and answer fast. This repository compares **thirteen systems** on **27 family groups unseen in training**
 and judges them on the three metrics together: **F1, false-positive rate (FPR), and time per domain**.
+For the revised paper, the same fixed systems were also evaluated once on an **independent test set** of
+34 family groups that no step of the design used; its results are in [`independent_test/`](independent_test/).
 
 ## The idea: a type cascade
 
@@ -31,6 +33,8 @@ words (wordlist DGAs), DomURLs_BERT for the rest. The word cue only chooses the 
 domain.
 
 ## Main result
+
+On the test set of the original submission (the earlier test set of the revised paper); the independent test set is [below](#results-on-the-independent-test-set).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/three_metrics_dark.png">
@@ -87,6 +91,7 @@ run the detectors and the local decision model again.
 | Router training | `data/router_train_domains.csv` | 54 seen by the detectors (8 WL, 46 NW) | 53,967 | 50,000 | train the routers, set the word-cue thresholds |
 | Development | `data/gate1_domains.csv` | 25 unseen (4 WL, 21 NW) | 45,751 | 49,999 | choose the decision model, thresholds, and weights |
 | Test | `data/final_test_domains.csv` | 27 unseen: 18 new and 9 declared variants (4 WL, 23 NW) | 35,258 | 50,000 | evaluate the fixed systems only |
+| Independent test | not included (DGArchive domains) | 34 unseen (3 WL, 31 NW) | 55,683 | 50,000 | evaluate the fixed systems once; results in `independent_test/` |
 
 WL: wordlist families, whose names join dictionary words; NW: the other families.
 `data/family_taxonomy.csv` and `data/final_test_family_taxonomy.csv` list the families of each set and
@@ -122,7 +127,7 @@ after a `DictVectorizer` and a `StandardScaler`, trained with seeds 7, 17, 29, 4
 
 ## Results on the test set
 
-Default thresholds; time is the mean per domain in milliseconds, without the router features and the
+The revised paper calls this set the earlier test set. Default thresholds; time is the mean per domain in milliseconds, without the router features and the
 dictionary lookup. C4 and C5 are the mean of five seeds. Bold: C3 and C6, which dominate the most systems.
 
 | System | F1 | FPR | ms |
@@ -155,10 +160,44 @@ router-seed intervals; and routers retrained without the 1,198 expert/router-tra
 expert-training corpus hash. This index reproduces the same exclusion mask without a machine-specific path.
 It does not change the original model predictions, thresholds, or frozen files.
 
+`extension/scripts/exploratory_gozi_sensitivity.py` repeats the main results on this set without the three
+gozi groups, which hold 6,000 of its 8,000 WL domains. It writes
+`extension/results/exploratory/gozi_sensitivity.csv`: the metrics of every system with and without these
+groups, and the paired F1 interval of C6 against every other system. This check is exploratory.
+
+## Results on the independent test set
+
+The thirteen systems, unchanged, on 34 new family groups (3 WL, 31 NW; 55,683 DGA and 50,000 benign
+domains). Default thresholds; time is the mean per domain in milliseconds of the prediction run. C4 and C5
+are the mean of five routers.
+
+| System | F1 | FPR | ms |
+|---|---|---|---|
+| Logit | 0.8498 | 0.0473 | 0.203 |
+| ModernBERT | 0.7572 | 0.0326 | 2.609 |
+| DomURLs_BERT | 0.8669 | 0.0393 | 2.083 |
+| C1 | 0.8324 | 0.0257 | 4.895 |
+| C2 | 0.8538 | 0.0351 | 1.030 |
+| C3 | 0.7830 | 0.0318 | 1.239 |
+| C4 | 0.8597 | 0.0496 | 1.156 |
+| C5 | 0.8403 | 0.0403 | 0.734 |
+| **C6** | **0.8466** | **0.0343** | **1.113** |
+| C7 | 0.8557 | 0.0363 | 24.660 |
+| C8 | 0.8582 | 0.0337 | 153.420 |
+| C9 | 0.9042 | 0.1094 | 23.745 |
+| C10 | 0.9300 | 0.0746 | 152.518 |
+
+C6 had a clearly higher F1 than C3 (+0.064, 95% interval 0.018 to 0.127) and a clearly higher FPR
+(+0.0026). It had no clear F1 difference from C2, Logit, or DomURLs_BERT, and its full routes were not
+clearly better than random routes. Source and all other results: `independent_test/results/`
+(see [`independent_test/README.md`](independent_test/README.md)). The domains are not included, so these
+results cannot be recomputed from this repository.
+
 ## Version
 
-The tutor-review update is version `1.1.0`. `RELEASE_SHA256SUMS` pins the shipped files;
-the tag `v1.1.0` marks this version. The frozen protocol hashes remain unchanged.
+The revision update is version `1.2.0`: it adds the results of the independent test set and the exploratory
+check without the gozi groups. The tutor-review update was version `1.1.0`. `RELEASE_SHA256SUMS` pins the
+shipped files; the tags `v1.1.0` and `v1.2.0` mark these versions. The frozen protocol hashes remain unchanged.
 
 ## Reproducing the results
 
