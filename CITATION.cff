@@ -20,7 +20,7 @@ authors:
 repository-code: "https://github.com/reypapin/dga-type-cascades"
 license: MIT
 date-released: 2026-12-12
-version: 1.2.0
+version: 1.2.1
 keywords:
   - DGA detection
   - DNS security

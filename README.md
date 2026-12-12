@@ -196,8 +196,9 @@ results cannot be recomputed from this repository.
 ## Version
 
 The revision update is version `1.2.0`: it adds the results of the independent test set and the exploratory
-check without the gozi groups. The tutor-review update was version `1.1.0`. `RELEASE_SHA256SUMS` pins the
-shipped files; the tags `v1.1.0` and `v1.2.0` mark these versions. The frozen protocol hashes remain unchanged.
+check without the gozi groups. Version `1.2.1` corrects the C6 − C4 row of `supplementary/key_pairs.tex`.
+The tutor-review update was version `1.1.0`. `RELEASE_SHA256SUMS` pins the shipped files; the tags `v1.1.0`,
+`v1.2.0`, and `v1.2.1` mark these versions. The frozen protocol hashes remain unchanged.
 
 ## Reproducing the results
 

@@ -1,5 +1,9 @@
 # Changes
 
+## 1.2.1 — 2026-12-12
+
+- Correct the C6 − C4 row of `supplementary/key_pairs.tex`. Release 1.1.0 promised router-seed intervals for this table, but it shipped an older copy with the mean-router interval [+0.006, +0.020], marked clear. With one of the five routers drawn in each bootstrap replicate, as in the paper, the interval is [−0.003, +0.053], not clear (`extension/results/revision_router_seed_intervals.csv`). `paper/tools/build_tables.py` already wrote this value; no result changed.
+
 ## 1.2.0 — 2026-12-12
 
 - Add the results of the independent test set (34 family groups, evaluated once with a protocol fixed in advance) in `independent_test/`. The domains are not included.
