@@ -10,7 +10,8 @@ and are exploratory.
 
 **The domain names and the per-domain predictions are not included.** The DGA domains come from DGArchive,
 directly and through the release of Lee et al. used in the paper. This folder holds only aggregate results,
-so they cannot be recomputed from this repository.
+so they cannot be recomputed from this repository. The 34 groups, with their WL/NW type, source, and
+number of domains, are listed in `data/independent_test_family_taxonomy.csv`.
 
 | File | Content |
 |---|---|

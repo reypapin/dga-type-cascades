@@ -1,5 +1,10 @@
 # Changes
 
+## 1.2.2 — 2026-12-13
+
+- Add `data/independent_test_family_taxonomy.csv`: the 34 groups of the independent test set with their WL/NW type, source, and number of selected domains, next to the family lists of the other three sets. The domains are still not included.
+- Update the table generators in `paper/tools/` to the layout of the revised paper: bold headings, the three chosen detectors marked and shaded, full-width tables, and the right citation for LA_Bin07. No value changed.
+
 ## 1.2.1 — 2026-12-12
 
 - Correct the C6 − C4 row of `supplementary/key_pairs.tex`. Release 1.1.0 promised router-seed intervals for this table, but it shipped an older copy with the mean-router interval [+0.006, +0.020], marked clear. With one of the five routers drawn in each bootstrap replicate, as in the paper, the interval is [−0.003, +0.053], not clear (`extension/results/revision_router_seed_intervals.csv`). `paper/tools/build_tables.py` already wrote this value; no result changed.

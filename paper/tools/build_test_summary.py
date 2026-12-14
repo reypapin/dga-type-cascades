@@ -80,17 +80,18 @@ for (label, pid, system, design, group), i in zip(ROWS, range(len(ROWS))):
     if group != last_group:
         body.append(r'\midrule')
         last_group = group
-    body.append(' & '.join(cells) + r' \\')
+    shade = r'\rowcolor{hl} ' if pid in HIGHLIGHT else ''
+    body.append(shade + ' & '.join(cells) + r' \\')
 
 text = [r'\begin{table*}[!t]',
         r'\caption{Results of the thirteen systems on the test set at their default thresholds.}',
-        r'\label{tab:test}', r'\centering\footnotesize', r'\setlength{\tabcolsep}{3.4pt}',
-        r'\begin{tabular}{llccccccccc@{\hspace{5pt}}l}', r'\toprule',
-        r' & & \multicolumn{3}{c}{Detection} & \multicolumn{4}{c}{Recall (\%)} & \multicolumn{1}{c}{Cost} & \multicolumn{2}{c}{Dominance} \\',
+        r'\label{tab:test}', r'\centering\footnotesize', r'\setlength{\tabcolsep}{3.2pt}',
+        r'\begin{tabularx}{\linewidth}{lXccrrrrrrr@{\hspace{5pt}}l}', r'\toprule',
+        r' & & \multicolumn{3}{c}{\textbf{Detection}} & \multicolumn{4}{c}{\textbf{Recall (\%)}} & \multicolumn{1}{c}{\textbf{Cost}} & \multicolumn{2}{c}{\textbf{Dominance}} \\',
         r'\cmidrule(lr){3-5}\cmidrule(lr){6-9}\cmidrule(lr){10-10}\cmidrule(l){11-12}',
-        r'System & Design & F1 & FPR & $P_{1:100}$ & WL & NW & New & Var. & ms & Dom. & Dominated by \\',
-        r'\midrule'] + body + [r'\bottomrule', r'\end{tabular}',
-        r'\par\smallskip\begin{minipage}{\linewidth}\scriptsize C4 and C5: mean over five routers, with the sample standard deviation of F1 and FPR; FP: false positive; MB: ModernBERT; DU: DomURLs\_BERT. $P_{1:100}$: precision at one DGA domain per 100 benign domains. Recall in percent on the WL and NW domains, on the 18 new families (New), and on the 9 variants of seen families (Var.). ms: mean time per domain, with decision-model calls but without router and dictionary overhead (Section~\ref{sec:limitations}); C8 and C10 times include internet round trips. Bold value: best in its column. Dom.: number of systems that this system dominates, that is, it is at least as good in F1, FPR, and time and better in at least one (Section~\ref{sec:selection}). Dominated by: the systems that dominate it, with MB for ModernBERT and DU for DomURLs\_BERT; --: none. \(\dagger\): post-hoc, added after the test run.\end{minipage}',
+        r'\textbf{System} & \textbf{Design} & \textbf{F1} & \textbf{FPR} & \textbf{\boldmath $P_{1:100}$} & \textbf{WL} & \textbf{NW} & \textbf{New} & \textbf{Var.} & \textbf{ms} & \textbf{Dom.} & \textbf{Dominated by} \\',
+        r'\midrule'] + body + [r'\bottomrule', r'\end{tabularx}',
+        r'\par\smallskip\begin{minipage}{\linewidth}\scriptsize C4 and C5: mean over five routers, with the sample standard deviation of F1 and FPR; FP: false positive; MB: ModernBERT; DU: DomURLs\_BERT. $P_{1:100}$: precision at one DGA domain per 100 benign domains. Recall in percent on the WL and NW domains, on the 18 new families (New), and on the 9 variants of seen families (Var.). ms: mean time per domain, with decision-model calls but without router and dictionary overhead; C8 and C10 times include internet round trips. Bold: best in its column. Dom.: number of systems that this system dominates (Section~\ref{sec:selection}). Dominated by: the systems that dominate it; --: none. Shaded: C3 and C6 dominate the most systems. \(\dagger\): post-hoc, added after we saw the test results.\end{minipage}',
         r'\end{table*}']
 (HERE / 'tables' / 'test_summary.tex').write_text('\n'.join(text) + '\n')
 print('\n'.join(body))

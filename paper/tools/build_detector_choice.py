@@ -25,7 +25,7 @@ triples = sorted(combinations(models, 3), key=lambda s: -oracle(s, groups[0]))
 assert len(triples) == 35 and triples[0] == CHOSEN
 
 CITE = {'Logit': 'vranken2022detection', 'CNN': 'catania2019analysis', 'BiLSTM': 'namgung2022efficient',
-        'Bilbo': 'highnam2021real', 'LA_Bin07': 'la2024llms', 'ModernBERT': 'warner2024modernbert',
+        'Bilbo': 'highnam2021real', 'LA_Bin07': 'tuan2022detecting', 'ModernBERT': 'warner2024modernbert',
         'DomURLs-BERT': 'mahdaouy2024domurls_bert'}
 
 def name(m):
@@ -44,19 +44,20 @@ def line(label, members, bold_best=False):
 
 body = [r'\grouprow{4}{Mean F1 of each detector}']
 for m in sorted(models, key=lambda m: -oracle([m], groups[0])):
-    row = line(name(m) + r'~\cite{' + CITE[m] + '}', [m], bold_best=True)
+    marker = r'\textsuperscript{a}' if m in CHOSEN else ''
+    row = line(name(m) + marker + r'~\cite{' + CITE[m] + '}', [m], bold_best=True)
     body.append((r'\rowcolor{hl} ' if m in CHOSEN else '') + row)
 body += [r'\midrule', r'\grouprow{4}{Oracle F1 of a set}',
          line('All seven', models),
-         r'\rowcolor{hl} ' + line(r'Logit, ModernBERT, DomURLs\_BERT', CHOSEN)]
+         r'\rowcolor{hl} ' + line(r'Logit, ModernBERT, DomURLs\_BERT\textsuperscript{a}', CHOSEN)]
 text = [r'\begin{table}[!t]',
         r'\caption{The seven detectors of our earlier benchmark on the 25 development families.}',
         r'\label{tab:detectors}', r'\centering\footnotesize', r'\setlength{\tabcolsep}{4pt}',
-        r'\begin{tabular}{@{}lrrr@{}}', r'\toprule',
-        r' & \multicolumn{3}{c}{Development families} \\', r'\cmidrule(l){2-4}',
-        r'Detector or set & All (25) & WL (4) & NW (21) \\', r'\midrule']
-text += body + [r'\bottomrule', r'\end{tabular}',
-        r'\par\smallskip\begin{minipage}{\linewidth}\scriptsize F1 comes from our earlier benchmark: it is computed for each family and averaged over the families, so it differs from the pooled F1 of Table~\ref{tab:test}. In parentheses: number of families. Oracle F1 takes, for each family, the F1 of the best detector in the set. Bold: best single detector in each column. Shaded: the three chosen detectors and their set, the best of the 35 sets of three.\end{minipage}',
+        r'\begin{tabularx}{\linewidth}{@{}Xrrr@{}}', r'\toprule',
+        r' & \multicolumn{3}{c}{\textbf{Development families}} \\', r'\cmidrule(l){2-4}',
+        r'\textbf{Detector or set} & \textbf{All (25)} & \textbf{WL (4)} & \textbf{NW (21)} \\', r'\midrule']
+text += body + [r'\bottomrule', r'\end{tabularx}',
+        r'\par\smallskip\begin{minipage}{\linewidth}\scriptsize F1 comes from our earlier benchmark: it is computed for each family and averaged over the families, so it differs from the pooled F1 of Table~\ref{tab:test}. In parentheses: number of families. Oracle F1 takes, for each family, the F1 of the best detector in the set. Bold: best single detector in each column. \textsuperscript{a} Chosen detectors and their set, the best of the 35 sets of three.\end{minipage}',
         r'\end{table}']
 (HERE / 'tables' / 'detector_choice.tex').write_text('\n'.join(text) + '\n')
 print('\n'.join(text))

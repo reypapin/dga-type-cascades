@@ -1,0 +1,35 @@
+family,dga_type,names,sources,n_source_unique,dropped_used_before,dropped_in_tranco,dropped_other_group,n_unique_labels,n_selected,included
+abcbot,NW,abcbot,DRIFT (DGArchive 2017-2025),1944,0,0,0,648,648,1
+alien_errorfather,NW,alien+errorfather,DRIFT (DGArchive 2017-2025)+DRIFT (DGArchive 2017-2025),4956,1,0,0,2129,2000,1
+allasenha,NW,allasenha,DRIFT (DGArchive 2017-2025),4122,0,0,0,4122,2000,1
+amadey,NW,amadey,DRIFT (DGArchive 2017-2025),336,0,0,0,336,336,1
+carnavalheist,NW,carnavalheist,DRIFT (DGArchive 2017-2025),21122,0,0,0,21122,2000,1
+chaes,WL,chaes,DRIFT (DGArchive 2017-2025),10962,0,0,0,261,261,1
+coffeeloader,NW,coffeeloader,DRIFT (DGArchive 2017-2025),487,0,0,0,487,487,1
+coper,NW,coper,DRIFT (DGArchive 2017-2025),66038,0,0,0,66038,2000,1
+copperstealer,NW,copperstealer,DRIFT (DGArchive 2017-2025),11138,0,0,0,11060,2000,1
+darkshell,NW,darkshell,DRIFT (DGArchive 2017-2025),898,0,0,0,898,898,1
+darkwatchman,NW,darkwatchman,DRIFT (DGArchive 2017-2025),2678388,39,0,0,1841291,2000,1
+flashback,NW,flashback,DRIFT (DGArchive 2017-2025),16430,0,0,0,3286,2000,1
+flubot,NW,flubot,DRIFT (DGArchive 2017-2025),3334620,47,0,0,2399977,2000,1
+ftcode,NW,ftcode,DRIFT (DGArchive 2017-2025),2108,0,0,0,2108,2000,1
+g01_recjs,WL,g01+recjs,DRIFT (DGArchive 2017-2025)+DRIFT (DGArchive 2017-2025),146789,0,0,0,146398,2000,1
+gazavat,NW,gazavat,DRIFT (DGArchive 2017-2025),81889,0,0,0,81889,2000,1
+ghostweaver,NW,ghostweaver,DRIFT (DGArchive 2017-2025),100700,0,1,0,21200,2000,1
+grandoreiro,NW,grandoreiro,DRIFT (DGArchive 2017-2025),206254,0,0,0,206254,2000,1
+gspy,NW,gspy,DRIFT (DGArchive 2017-2025),245,0,0,0,245,245,1
+kingminer,NW,kingminer,DRIFT (DGArchive 2017-2025),16045,1,0,0,6802,2000,1
+lechiket,NW,lechiket,DRIFT (DGArchive 2017-2025),300,0,0,0,300,300,1
+m0yv,NW,m0yv+m0yvtdd,DRIFT (DGArchive 2017-2025)+DRIFT (DGArchive 2017-2025),112516,34,97,0,112385,2000,1
+mekotio,NW,mekotio,DRIFT (DGArchive 2017-2025),2970,0,0,0,2970,2000,1
+metastealer_nw,NW,metastealer,DRIFT (DGArchive 2017-2025),100000,3,0,0,99997,2000,1
+metastealer_wl,WL,metastealerv2+metastealerv3,DGArchive API 2026-12-11+DGArchive API 2026-12-11,101937,0,0,0,101937,2000,1
+mintsloader,NW,mintsloader,DRIFT (DGArchive 2017-2025),13655,0,1,0,13654,2000,1
+n3cr0m0rph,NW,n3cr0m0rph,DRIFT (DGArchive 2017-2025),4757,0,0,0,4757,2000,1
+orchard,NW,orchard+orchardgenesis,DRIFT (DGArchive 2017-2025)+DRIFT (DGArchive 2017-2025),277767,0,0,0,69447,2000,1
+phorpiex,NW,phorpiex,DRIFT (DGArchive 2017-2025),1431,53,1,0,1048,1048,1
+prometei,NW,prometei,DRIFT (DGArchive 2017-2025),66592,23,0,0,29984,2000,1
+pseudomanuscrypt,NW,pseudomanuscrypt,DRIFT (DGArchive 2017-2025),2300,34,3,0,2263,2000,1
+tinyfluff,NW,tinyfluff,DRIFT (DGArchive 2017-2025),30000,0,2,0,10000,2000,1
+vo1d,NW,vo1d,DRIFT (DGArchive 2017-2025),69000,0,122,0,22967,2000,1
+zeroaccess,NW,zeroaccess,DRIFT (DGArchive 2017-2025),1460,0,0,0,1460,1460,1

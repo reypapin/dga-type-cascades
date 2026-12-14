@@ -91,11 +91,11 @@ run the detectors and the local decision model again.
 | Router training | `data/router_train_domains.csv` | 54 seen by the detectors (8 WL, 46 NW) | 53,967 | 50,000 | train the routers, set the word-cue thresholds |
 | Development | `data/gate1_domains.csv` | 25 unseen (4 WL, 21 NW) | 45,751 | 49,999 | choose the decision model, thresholds, and weights |
 | Test | `data/final_test_domains.csv` | 27 unseen: 18 new and 9 declared variants (4 WL, 23 NW) | 35,258 | 50,000 | evaluate the fixed systems only |
-| Independent test | not included (DGArchive domains) | 34 unseen (3 WL, 31 NW) | 55,683 | 50,000 | evaluate the fixed systems once; results in `independent_test/` |
+| Independent test | `data/independent_test_family_taxonomy.csv` (families only, the DGArchive domains are not included) | 34 unseen (3 WL, 31 NW) | 55,683 | 50,000 | evaluate the fixed systems once; results in `independent_test/` |
 
 WL: wordlist families, whose names join dictionary words; NW: the other families.
-`data/family_taxonomy.csv` and `data/final_test_family_taxonomy.csv` list the families of each set and
-their WL/NW type. `data/*doubtful_domains.csv` and `data/router_train_dm_sample_domains.csv` are the inputs
+`data/family_taxonomy.csv`, `data/final_test_family_taxonomy.csv`, and `data/independent_test_family_taxonomy.csv`
+list the families of the four sets and their WL/NW type. `data/*doubtful_domains.csv` and `data/router_train_dm_sample_domains.csv` are the inputs
 of the decision models: the doubtful domains of each set (Logit confidence below 0.80) and a training
 sample of 4,000 WL and 4,000 NW domains.
 
@@ -196,9 +196,10 @@ results cannot be recomputed from this repository.
 ## Version
 
 The revision update is version `1.2.0`: it adds the results of the independent test set and the exploratory
-check without the gozi groups. Version `1.2.1` corrects the C6 − C4 row of `supplementary/key_pairs.tex`.
+check without the gozi groups. Version `1.2.1` corrects the C6 − C4 row of `supplementary/key_pairs.tex`. Version `1.2.2` adds the family
+list of the independent test set to `data/`.
 The tutor-review update was version `1.1.0`. `RELEASE_SHA256SUMS` pins the shipped files; the tags `v1.1.0`,
-`v1.2.0`, and `v1.2.1` mark these versions. The frozen protocol hashes remain unchanged.
+`v1.2.0`, `v1.2.1`, and `v1.2.2` mark these versions. The frozen protocol hashes remain unchanged.
 
 ## Reproducing the results
 
