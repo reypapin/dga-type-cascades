@@ -8,6 +8,12 @@ The systems, thresholds, metrics, and seven comparisons (P1 to P7) were fixed in
 the evaluation, and the set was evaluated once. Analyses added after this run are in `results/exploratory/`
 and are exploratory.
 
+The protocol is in `protocol/`. `PREREGISTRO_V3.md` (in Spanish) is the file that was fixed before the evaluation,
+and `PROTOCOL_V3_EN.md` is an English translation made after it. `FREEZE_V3.sha256` lists the SHA-256 hashes of the
+31 fixed files, with the paths of the working project. This repository holds 21 of them. The other ten are the domain
+list, the Tranco list, and the scripts and notebooks of this test. To check the protocol:
+`cd independent_test/protocol && head -1 FREEZE_V3.sha256 | sha256sum -c`.
+
 **The domain names and the per-domain predictions are not included.** The DGA domains come from DGArchive,
 directly and through the release of Lee et al. used in the paper. This folder holds only aggregate results,
 so they cannot be recomputed from this repository. The 34 groups, with their WL/NW type, source, and

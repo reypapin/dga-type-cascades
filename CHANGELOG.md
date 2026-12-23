@@ -1,5 +1,9 @@
 # Changes
 
+## 1.2.3 — 2026-12-23
+
+- Add the protocol of the independent test set in `independent_test/protocol/`: the Spanish file that was fixed before the evaluation (`PREREGISTRO_V3.md`), an English translation made after it (`PROTOCOL_V3_EN.md`), and the SHA-256 list of the fixed files (`FREEZE_V3.sha256`). No result changed.
+
 ## 1.2.2 — 2026-12-13
 
 - Add `data/independent_test_family_taxonomy.csv`: the 34 groups of the independent test set with their WL/NW type, source, and number of selected domains, next to the family lists of the other three sets. The domains are still not included.

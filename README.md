@@ -197,9 +197,9 @@ results cannot be recomputed from this repository.
 
 The revision update is version `1.2.0`: it adds the results of the independent test set and the exploratory
 check without the gozi groups. Version `1.2.1` corrects the C6 − C4 row of `supplementary/key_pairs.tex`. Version `1.2.2` adds the family
-list of the independent test set to `data/`.
+list of the independent test set to `data/`. Version `1.2.3` adds the protocol of the independent test set to `independent_test/protocol/`.
 The tutor-review update was version `1.1.0`. `RELEASE_SHA256SUMS` pins the shipped files; the tags `v1.1.0`,
-`v1.2.0`, `v1.2.1`, and `v1.2.2` mark these versions. The frozen protocol hashes remain unchanged.
+`v1.2.0`, `v1.2.1`, `v1.2.2`, and `v1.2.3` mark these versions. The frozen protocol hashes remain unchanged.
 
 ## Reproducing the results
 
