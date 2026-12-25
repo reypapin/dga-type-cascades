@@ -151,7 +151,9 @@ are in `extension/results/test_v2_all_pairs.csv` (F1) and `extension/results/tes
 (FPR). For every pair involving C4 or C5, use the updated interval in
 `extension/results/revision_router_seed_intervals.csv`: each bootstrap replicate also draws one of the
 five router seeds. The original files remain as records of the earlier analysis. The recall of every
-system on each test group is in `extension/results/test_v2_per_family.csv`.
+system on each test group is in `extension/results/test_v2_per_family.csv`. That file keeps earlier column
+names: `Ensemble`, `CascadeCACIC`, `Diag_LogitModernBERT`, and `RouterCACIC` are C1, C2, C3, and C4 in the
+paper, and `C1`, `C2`, `C3`, `C3_jev`, `C4`, and `C4_jev` are C5, C6, C7, C8, C9, and C10.
 
 The tutor-review checks are reported in four `extension/results/revision_*.csv` files. They include a
 random control that keeps the Logit step and randomizes only doubtful cases; WL/NW AUC on test DGA names;
