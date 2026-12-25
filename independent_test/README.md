@@ -14,6 +14,10 @@ and `PROTOCOL_V3_EN.md` is an English translation made after it. `FREEZE_V3.sha2
 list, the Tranco list, and the scripts and notebooks of this test. To check the protocol:
 `cd independent_test/protocol && head -1 FREEZE_V3.sha256 | sha256sum -c`.
 
+**Correction (2026-12-25).** The protocol says that the code test used the first 64 domains of the set. It used 128:
+those 64, and a random sample of 64 others to test the time measurements. The frozen file keeps the original text,
+and no result changes.
+
 **The domain names and the per-domain predictions are not included.** The DGA domains come from DGArchive,
 directly and through the release of Lee et al. used in the paper. This folder holds only aggregate results,
 so they cannot be recomputed from this repository. The 34 groups, with their WL/NW type, source, and

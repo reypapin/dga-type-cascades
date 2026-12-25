@@ -7,6 +7,11 @@
 > Names: "test v3" is the independent test set of the paper, "the final test of v2" is the earlier test set,
 > "gate1" is the development set, and "CACIC" is our earlier conference study.
 
+> **Correction (2026-12-25, not part of the protocol).** The "Code test" item says that the three notebooks ran on the
+> first 64 rows of test v3. This is true for the notebooks that run the detectors and d1-3B. The notebook that measures
+> the times used a random sample (seed 7) of 64 other domains. The code test therefore used 128 domains, the same ones
+> in both sessions. The frozen Spanish file keeps the original text, and no result changes.
+
 Date: 2026-12-11. It is frozen with SHA-256 in `test_v3/protocol/FREEZE_V3.sha256` before any detector is run on the full test v3 set.
 
 ## Reason
